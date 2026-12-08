@@ -66,39 +66,42 @@ def delete_expense():
         save_expenses(data)
     return 2
 
-while True:
-    print("1. Add expense")
-    print("2. View all expenses")
-    print("3. Totals by category")
-    print("4. Delete an expense")
-    print("5. Quit")
-    print("Enter your choice: ")
-    choice = input()
-    try:
-        choice = int(choice)
-    except ValueError:
-        print("Invalid choice")
-    if choice == 1:
-        time = input("Enter the date: ")
-        category = input("Enter the category: ").strip()
-        amount = input("Enter the amount: ")
-        note = input("Enter the note: ").strip()
-        data = [time, category, amount, note]
-        add_expenses(data)
-    elif choice == 2:
-        view_expenses()
-        continue
-    elif choice == 3:
-        totals = totals_by_category()
-        if not totals:
-            print("no expenses yet")
+def main():
+    while True:
+        print("1. Add expense")
+        print("2. View all expenses")
+        print("3. Totals by category")
+        print("4. Delete an expense")
+        print("5. Quit")
+        print("Enter your choice: ")
+        choice = input()
+        try:
+            choice = int(choice)
+        except ValueError:
+            print("Invalid choice")
+        if choice == 1:
+            time = input("Enter the date: ")
+            category = input("Enter the category: ").strip()
+            amount = input("Enter the amount: ")
+            note = input("Enter the note: ").strip()
+            data = [time, category, amount, note]
+            add_expenses(data)
+        elif choice == 2:
+            view_expenses()
+            continue
+        elif choice == 3:
+            totals = totals_by_category()
+            if not totals:
+                print("no expenses yet")
+            else:
+                for category, total in totals.items():
+                    print(f"{category}: {total:.2f}")
+        elif choice == 4:
+            delete_expense()
+        elif choice == 5:
+            print("Good Bye !")
+            break
         else:
-            for category, total in totals.items():
-                print(f"{category}: {total:.2f}")
-    elif choice == 4:
-        delete_expense()
-    elif choice == 5:
-        print("Good Bye !")
-        break
-    else:
-        print("Invalid choice")
+            print("Invalid choice")
+    if __name__ == "__main__":
+        main()
