@@ -1,5 +1,5 @@
 import json
-from datetime import datetime
+from datetime import datetime, date
 
 def parse_date(text):
     try:
@@ -81,6 +81,8 @@ def main():
             print("Invalid choice")
         if choice == 1:
             time = input("Enter the date: ")
+            if not time:
+                time = str(date.today())
             category = input("Enter the category: ").strip()
             amount = input("Enter the amount: ")
             note = input("Enter the note: ").strip()
