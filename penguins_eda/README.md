@@ -1,40 +1,54 @@
-# Project Title
+# Palmer Penguins: Exploratory Data Analysis
 
-## penguins - EDA
-    It is the complete analysis of 3 different species of penguins in 3 different Antarctic areas.
+"Exploratory analysis of 344 penguins from three species (Adelie, Chinstrap, Gentoo) on three Palmer Archipelago islands."
 
 ## Key Findings
-- 1. number of rows is 344 but our describe is showing the data of 342 values only that means 2 rows have no data.
 
-- 2. In the distribution(histogram) of body mass we have more than one bump near (3500, 5000, 5500) from this we can understand that there exists more than one group of penguins data with us, and the spread is from 2700 to 6300 which is a wide range, the left side of it rises quickly so it's right part has large tail, it is right skewed histogram.
+- 1. Gentoo penguins average 5,076 g, about 1375 g heavier than Adelie (3,701 g). Chinstrap (3,733 g) is almost identical to Adelie
 
-- 3. Gentoo averages 5076 g, while Adelie and Chinstrap sit near 3700 g. So the extra bumps on the right of the body mass histogram are the heavier Gentoo penguins, and the big pile on the left is Adelie and Chinstrap overlapping. A histogram with several humps often means several groups mixed together, and the group comparison proved it.
+- 2. Gentoo average is 5076 g so the right bumps are due to heavier Gentoo penguins and the averages of Adelie and Chinstrap are 3700, 3733 so the left bumps on the histogram are due to overlapping distributions of both of them.
 
-- 4. 
+- 3. The correlation between bill length and bill depth for overall species is negative(-0.24) and inside each species is positive(0.39, 0.65, 0.64), this tells us that from overall data Gentoo has shallow bills and the direction of scatter points is downward for overall species.
 
-![Main plot](images/flipper_vs_mass.png)
-![Subplot](images/body_mass_histogram.png)
+- 4. We have no outliers in the data based on the IQR test.
+
+-5. We found that Gentoo is only on Biscoe, Chinstrap is only on Dream and Adelie is on all three islands. 
+
+![Flipper length vs body mass, coloured by species](images/flipper_vs_mass.png)
+![Body mass distribution, coloured by species](images/body_mass_histogram.png)
 
 ## Dataset
-- **Source:** `link`:["https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv"], "penguins.csv" csv file containing the data.
-- **Size:** rows = 344 and columns = 7
-- **Columns:** [ [species], [island], [bill_length_mm], [bill_depth_mm],
-       [flipper_length_mm], [body_mass_g], [sex] ]
+- **Source:** [Palmer Penguins (seaborn-data)](https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv)
+- **Size:** 344 rows, 7 columns (342 usable after cleaning)
+- **Columns:** 
+-> species: 3 types of species [Adelie, Chinstrap, Gentoo], 
+-> island: 3 different islands [Biscoe, Dream, Torgersen],
+-> bill_length_mm: length of the bill measured in mm units,
+-> bill_depth_mm: witdh of the bill measured in mm units,
+-> flipper_length_mm: length of the flipper measured in mm units,
+-> body_mass_g: weight of the penguins measured in grams,
+-> sex: MALE/FEMALE (UNKNOWN for NaN values)
 
 ## Approach
-1.        In this case we found that NaN value for all the numeric columns are coincide with body_mass_g and all the row is empty we get nothing from this so it's better to drop these rows. NOW we have 9 missing values only in column "sex", every value in that rows is valuable for our analysis but when it comes to "sex" analysis we have to drop those rows with NaN values.
+1. * Dropped 2 rows where all four numeric values are missing.
+   * We have 9 rows with NaN values in the column "sex" and labeled 9 missing values with "UNKNOWN".
+   * We will drop those 9 rows during the analysis about "sex", because they contain valuable information of four measurements. 
+   * Checked outliers with the IQR rule.
+   * Compared species with pandas and sql.
+   * Examined relationships with scatter plots and correlation heatmaps.
 
-2. What you analyzed
-3. Which tools you used
+2. `Tools` = url; pandas: [corr, groupby, describe] ; seaborn: [scatterplot, boxplot, heatmap, histplot] ; matplotlib: [subplots] ; find_outliers(function).
 
 ## How to Run
 ```
-pip install pandas numpy matplotlib seaborn jupyter
+pip install -r requirements.txt
 jupyter notebook EDA.ipynb
 ```
 
 ## Limitations
-What this analysis can't tell you, in one or two lines.
+1. We have the data of only 3 species and 3 islands with which we only analyze the data of those penguins but not the penguins all over the world.
+2. We don't have the data of "sex" for 9 penguins, during the analysis of "sex" we have to drop them which is loss because we have all the numeric data in those rows.
+3. Correlation only tells us the movement of two features but not the cause for their behaviour.
 
 ## Project Structure
 ```
@@ -42,14 +56,6 @@ penguins-eda/
 |-- EDA.ipynb
 |-- penguins.csv
 |-- README.md
+|-- images
+|-- requirements.txt
 ```
-
-What each section is for
-Section	Why it matters
-Title and summary	Tells a stranger what they're looking at in 5 seconds
-Key Findings	This is the part recruiters actually read, so put results near the top
-Dataset	Shows you know where your data came from and what's in it
-Approach	Shows your decisions, which matter more than the code itself
-How to Run	Lets anyone reproduce your work, which is a professional habit
-Limitations	Shows honesty and judgment, which stand out in interviews
-Structure	Optional, but helpful once a project has several files
