@@ -101,9 +101,19 @@ def main():
         elif choice == 4:
             delete_expense()
         elif choice == 5:
+            top = largest_expense()
+            if top is None:
+                print("No expenses yet")
+            else:
+                print(f"Largest: {top['date']} | {top['category']} | {top['amount']} | {top['note']}")
             print("Good Bye !")
             break
         else:
             print("Invalid choice")
 if __name__ == "__main__":
+    def largest_expense():
+        expenses = load_expenses()
+        if not expenses:
+            return None
+        return max(expenses, key=lambda e: e["amount"])
     main()

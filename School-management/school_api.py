@@ -1,10 +1,12 @@
 import json
 from pathlib import Path
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel, Field
+from fastapi.templating import Jinja2Templates
 
 BASE = Path(__file__).parent
 app = FastAPI()
+templates = Jinja2Templates(directory=BASE/"Templates")
 
 class EnrollmentIn(BaseModel):
     student_id: int
@@ -53,9 +55,8 @@ def list_courses(min_credits: int = 0, search: str = ""):
     with open(BASE/"courses.json", encoding="utf-8") as f:
         courses = json.load(f)
         for course in courses:
-            if search == "":
-                if course["credits"] >= min_credits:
-                    result.append(course)
+            if search == "" and course["credits"] >= min_credits:
+                result.append(course)
             else:
                 if search.lower() in course["title"].lower() and course["credits"] >= min_credits:
                     result.append(course)
@@ -241,7 +242,7 @@ def update_student(student: Student, student_id: int):
         if not 1 <= student.year <= 4 :
             raise HTTPException(status_code=400, detail="Year must be between 1 and 4")
         for s in students:
-            if not s["id"] == student_id:
+            if s["id"] != student_id:
                 if s["email"] == student.email:
                     raise HTTPException(status_code=400, detail="Email already exists")
         for s in students:
