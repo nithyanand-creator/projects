@@ -14,6 +14,9 @@
 
 -5. We found that Gentoo is only on Biscoe, Chinstrap is only on Dream and Adelie is on all three islands. 
 
+-6. Flipper length and body mass of penguins are strongly correlated (0.87) from this we can say that heavier penguins have longer flippers.
+
+
 ![Flipper length vs body mass, coloured by species](images/flipper_vs_mass.png)
 ![Body mass distribution, coloured by species](images/body_mass_histogram.png)
 
